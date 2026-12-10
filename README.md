@@ -1,32 +1,26 @@
-# SQLJDBC
+# Student Management
 
-Console student CRUD in plain Java + JDBC + MySQL.
+Spring Boot + JPA + Thymeleaf + MySQL web app for student CRUD. Standalone: not a frontend for SQLJDBC (different DB and table).
 
 ## Features
-- Menu: insert, view by id, update age, delete, list all
-- PreparedStatements, config from `Application.properties`
-- `UTILJDBC`: connection + resource-closing helpers
+- List, add, edit, delete students (first name, last name, email)
+- Bootstrap UI, tables auto-created by Hibernate
 
 ## Setup
-1. Java 8+, MySQL, Connector/J on the classpath (Eclipse user library `MySQLlib`).
-2. Create the DB:
-```sql
-CREATE DATABASE sinfo; USE sinfo;
-CREATE TABLE student(id INT AUTO_INCREMENT PRIMARY KEY, rollno INT, name VARCHAR(100), age INT);
+1. Java 17+, MySQL, `CREATE DATABASE tsms;`
+2. Set in `application.properties`:
 ```
-3. `Application.properties` in the working dir:
+spring.datasource.url=jdbc:mysql://localhost:3306/tsms
+spring.datasource.username=<user>
+spring.datasource.password=<password>
 ```
-url=jdbc:mysql:///sinfo
-user=<user>
-password=<password>
-```
-4. Run `com.preparedstatements.query.StudentDBMS`.
+3. `./mvnw spring-boot:run`, open http://localhost:8082/students
 
-## Structure
-`src/com/Util/JDBC` helper, `src/com/preparedstatements/query` menu + operations, `src/com/Insert` Statement demo.
+## Routes
+`GET /students`, `GET /students/new`, `POST /students`, `GET /students/edit/{id}`, `POST /students/{id}`, `GET /students/{id}` (delete)
 
 ## Known issues
-- DB password is committed: rotate it, gitignore the file
-- Connection errors are swallowed (NPE later)
-- Names with spaces are truncated (`Scanner.next()`)
-- `bin/` committed, no build tool or tests
+- DB password is committed: rotate it
+- Delete via GET
+- Unknown id gives a 500
+- No validation or auth
